@@ -252,6 +252,54 @@
     }
   },
   {
+    "id": "NoSQL",
+    "title": "Défis entre amis",
+    "description": "Des défis entre amis, une progression suivie et un classement à la clé. Application web du cours NoSQL de l’ENSIIE : MongoDB garde les faits, Redis sert les classements.",
+    "longDescription": "## Un défi, un groupe, un classement\n\nLire 100 pages, courir 50 km, goûter un plat improbable : **Défis entre amis** permet à un groupe de se lancer des défis, de suivre la progression de chacun et de départager les participants à la fin. Deux formats existent : une **quantité cumulée** (pages, kilomètres, piments…) ou une **réalisation en une fois**.\n\nProjet du cours NoSQL de l’**ENSIIE** (novembre 2026), réalisé à deux par **Alexis Hadjem-Brancher et Louis Tanchou**. Le sujet imposait une application web avec formulaire, des données persistées dans **au moins deux bases NoSQL**, un **Docker Compose** lançable en une commande et un déploiement en ligne.\n\n## Le parcours\n\nCréer un groupe, ajouter ses amis, lancer un défi avec une échéance, puis saisir ses progrès. L’interface affiche un **aperçu avant enregistrement** (« 20 + 30 = 50 pages »), un classement provisoire, l’historique des saisies et leurs corrections. À l’échéance, le défi se **clôture automatiquement**, même sans visite, et chaque participant ayant réussi reçoit des points selon son rang. Les points s’ajoutent au classement du groupe.\n\n## Deux bases, deux rôles\n\n- **MongoDB** est la source de vérité : comptes, groupes, participations, historique des actions et résultats définitifs. Les écritures sensibles passent par des **transactions** (replica set à un membre).\n- **Redis** sert ce que les pages lisent en continu : les **classements** (ensembles triés) et les **sessions** avec expiration. Il persiste sur disque (AOF) ; ses classements sont des projections **reconstructibles depuis MongoDB** si une mise à jour échoue.\n\nLe serveur est en **Node.js, TypeScript et Express**, avec des pages rendues côté serveur (EJS), une interface pensée d’abord pour le mobile et un peu de JavaScript ciblé (aperçu, filtres sans rechargement).\n\n## Vérifié, pas seulement codé\n\n- Tests unitaires et d’intégration, parcours navigateur **Playwright** dans un environnement Docker jetable.\n- Panne réelle de Redis pendant les tests : la saisie reste enregistrée dans MongoDB et le classement est reconstruit ensuite.\n- Redémarrages et persistance des deux bases vérifiés ; images Docker verrouillées par empreinte.\n- Déploiement sur un serveur personnel (**Coolify**, derrière Cloudflare) depuis le 6 novembre 2026, avec une démo publique réinitialisable.\n\n## Limites assumées\n\nProjet scolaire : une seule instance web, pas d’e-mail ni de récupération de mot de passe, pas de preuve de réalisation. Une étude a ensuite exploré la transformation en produit pour les vacances entre amis (concurrence, intégration WhatsApp, IA) ; elle a conclu que le marché était déjà occupé et le projet reste un projet d’école.\n\n## Essayer\n\n[Ouvrir la démo](https://nosql.tanchou.fr) avec le compte de démonstration `alice` / `DemoDefis2026!` (données fictives, partagées avec les autres visiteurs).\n",
+    "category": "Academic",
+    "status": "Completed",
+    "date": "2026-11",
+    "tags": [
+      "MongoDB",
+      "Redis",
+      "Node.js",
+      "TypeScript",
+      "Express",
+      "Docker Compose",
+      "Playwright",
+      "Coolify"
+    ],
+    "featured": false,
+    "presentation": {
+      "type": "interface",
+      "accent": "#B7D86B",
+      "background": "#1F3D33",
+      "captions": {
+        "cover.png": "Détail d’un défi : aperçu de la saisie avant enregistrement et classement provisoire (données fictives).",
+        "01-mes-defis-mobile.png": "« Mes défis » sur mobile : progression personnelle dans chaque groupe.",
+        "02-classement-groupe-mobile.png": "Classement du groupe : seuls les défis clôturés rapportent des points."
+      }
+    },
+    "order": 6,
+    "cover": "assets/images/Projects/NoSQL/cover.png",
+    "images": [
+      "assets/images/Projects/NoSQL/01-mes-defis-mobile.png",
+      "assets/images/Projects/NoSQL/02-classement-groupe-mobile.png"
+    ],
+    "links": {
+      "github": "https://github.com/Tanchouteur/NoSQL",
+      "demo": "https://nosql.tanchou.fr"
+    },
+    "repoData": {
+      "stars": 0,
+      "forks": 0,
+      "language": "TypeScript",
+      "isPrivate": true,
+      "updatedAt": "2026-12-10T14:11:57Z",
+      "createdAt": "2026-10-15T06:59:35Z"
+    }
+  },
+  {
     "id": "CPUs",
     "title": "Architecture Processeur & UAL 8-bit",
     "description": "Conception et simulation modulaire d'une architecture processeur et d'une UAL 8 bits sous Logisim. Exploration approfondie des circuits logiques, du jeu d'instructions (ISA) et des fondements matériels.",
